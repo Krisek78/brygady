@@ -1,0 +1,139 @@
+:root{--bg:#0b1220;--card:#111a2b;--muted:#7f8aa3;--text:#e7ecf6;--line:#22314e;--accent:#3b82f6;--bottomH:280px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial;background:var(--bg);color:var(--text)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.title .appname{font-weight:800;letter-spacing:.6px}
+.title .subtitle{color:var(--muted);font-size:12px;margin-top:2px;max-width:760px}
+.actions{display:flex;gap:10px}
+button{border:1px solid var(--line);background:transparent;color:var(--text);padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+button.primary{background:var(--accent);border-color:transparent}
+button.ghost{background:transparent}
+button:active{transform:translateY(1px)}
+.smallBtn{padding:10px 10px;white-space:nowrap}
+
+.layout{display:grid;grid-template-columns:270px 1fr;grid-template-rows:1fr 8px var(--bottomH);grid-template-areas:"left center" "resizer resizer" "bottom bottom";gap:12px;padding:12px;height:calc(100vh - 60px)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.panel.left{grid-area:left}
+.panel.bottom{grid-area:bottom}
+.center{grid-area:center;display:flex;flex-direction:column;gap:12px;min-width:0}
+.hResizer{grid-area:resizer;background:#0c1526;border:1px solid var(--line);border-radius:10px;cursor:ns-resize}
+
+.panelHeader{padding:12px 12px 10px;border-bottom:1px solid var(--line)}
+.panelTitle{font-weight:900;letter-spacing:.5px}
+.search{width:100%;margin-top:8px;background:#0c1526;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--text)}
+.row{display:flex;gap:8px;align-items:center}
+.row .search{margin-top:8px}
+.poolHint{padding:8px 12px;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line)}
+.pool{padding:10px;display:flex;flex-direction:column;gap:8px;height:calc(100% - 62px);overflow:auto}
+.panel.bottom .pool{height:calc(100% - 106px)}
+
+.chip{border:1px solid var(--line);background:#0c1526;border-radius:14px;padding:10px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip .name{font-weight:800}
+.chip .meta{color:var(--muted);font-size:12px}
+.chip[draggable="true"]{cursor:grab}
+.chip.dragging{opacity:.5}
+.chipActions{display:flex;gap:6px;align-items:center}
+.iconBtn{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:transparent;cursor:pointer;font-weight:900}
+
+.toolbar{display:flex;align-items:flex-end;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+select{background:#0c1526;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:12px;min-width:240px}
+.spacer{flex:1}
+
+.teams{display:grid;grid-template-columns:repeat(3,minmax(250px,1fr));gap:12px;overflow:auto;padding-bottom:4px;min-width:0}
+.team{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-height:240px}
+.teamHead{padding:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.teamName{font-weight:900}
+.teamHead .small{color:var(--muted);font-size:12px}
+.teamBody{padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px}
+.dropZone{border:1px dashed #2d3d5f;border-radius:14px;padding:10px;min-height:56px}
+.dropZone.over{border-color:var(--accent)}
+.zoneTitle{color:var(--muted);font-size:12px;margin-bottom:8px;font-weight:800}
+.zoneList{display:flex;flex-direction:column;gap:8px}
+.mini{padding:8px 10px;border-radius:12px}
+
+.toast{position:fixed;right:16px;bottom:16px;background:#0c1526;border:1px solid var(--line);padding:10px 12px;border-radius:12px;color:var(--text);max-width:520px}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.modalCard{width:520px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.modalTitle{font-weight:900;margin-bottom:10px}
+.modalCard label{display:block;color:var(--muted);font-size:12px;margin-top:10px;margin-bottom:6px}
+.modalCard .search{margin-top:0}
+.modalRow{margin-top:12px}
+
+
+/* hard guarantee that hidden modals are not shown */
+.modal[hidden]{display:none !important;}
+
+.modalTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modalClose{padding:8px 10px}
+
+.ver{font-weight:900;color:var(--muted);font-size:12px;margin-left:8px}
+
+/* scroll for tasks inside team cards */
+.tasksZone .zoneList{max-height:170px; overflow:auto;}
+
+
+/* Tabs */
+.tabs{display:flex;gap:6px;align-items:center}
+.tabBtn{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font-weight:900;cursor:pointer}
+.tabBtn.active{background:#0c1526}
+
+/* Zoom */
+.zoom{display:flex;gap:6px;align-items:center}
+.zoomLabel{min-width:54px;text-align:center;color:var(--muted);font-weight:900}
+
+/* Views */
+.view{min-width:0}
+.viewCard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;overflow:auto;height:100%}
+.viewTitle{font-weight:900;margin-bottom:10px}
+.list{display:flex;flex-direction:column;gap:8px}
+
+/* People panel collapsed */
+.layout.peopleCollapsed{grid-template-columns: 0px 1fr;}
+.layout.peopleCollapsed .panel.left{display:none}
+
+/* Teams scrolling */
+.teams{overflow:auto; padding-right:6px;}
+/* Each team card: make task zone scrollable */
+
+/* Health modal */
+.healthBody{max-height:50vh; overflow:auto; display:flex; flex-direction:column; gap:8px; color:var(--text);}
+.healthItem{border:1px solid var(--line);border-radius:12px;padding:10px;background:#0c1526}
+.healthItem b{font-weight:900}
+
+/* Ukryj teksty pomocnicze/komentarze pod nazwami */
+.meta, .hint, .sub, .help, .helper, .helperText, .desc, .subtitle{display:none !important;}
+
+
+/* Layout: scroll only teams area, not whole app */
+html, body{ height:100%; }
+body{ overflow:hidden; }
+.layout{ height: calc(100vh - 74px); overflow:hidden; } /* 74px approx topbar height */
+.center{ display:flex; flex-direction:column; min-width:0; }
+.view{ flex:1; min-height:0; }
+#viewPlan{ flex:1; min-height:0; }
+.teams{ flex:1; min-height:0; overflow:auto; padding-right:6px; }
+/* No scrolling inside task list in team cards */
+.dropZone .zoneList{ max-height:none !important; overflow:visible !important; }
+/* Hide any leftover hints */
+.poolHint{ display:none !important; }
+
+/* Scroll only teams area */
+html, body{ height:100%; }
+body{ overflow:hidden; }
+.layout{ height:100vh; overflow:hidden; }
+.center{ display:flex; flex-direction:column; min-width:0; min-height:0; }
+.view{ flex:1; min-height:0; }
+#viewPlan{ flex:1; min-height:0; display:flex; }
+.teamsScroll{ flex:1; min-height:0; overflow:auto; padding-right:6px; }
+.teams{ overflow:visible; }
+
+.dropZone .zoneList{ max-height:none !important; overflow:visible !important; }
+
+
+/* Tabs: in views other than Plan, hide left/bottom panels to avoid leftovers */
+.layout.simpleView{ grid-template-columns: 1fr !important; grid-template-rows: 1fr !important; }
+.layout.simpleView .panel.left{ display:none !important; }
+.layout.simpleView .bottom{ display:none !important; }

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+
+  <title>Plan brygad</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">
+      <div class="appname">PLAN BRYGAD <span class="ver">v0.5.0</span> </div>
+      <div class="subtitle">DnD: ludzie → zespoły, zadania → zespoły (zadania znikają z puli). Druk: 1 budowa = 1 strona PDF.</div>
+    </div>
+    <div class="actions">
+      <div id="viewTabs" class="tabs">
+        <button class="tabBtn active" data-view="plan">Plan</button>
+        <button class="tabBtn" data-view="people">Ludzie</button>
+        <button class="tabBtn" data-view="tasks">Zadania</button>
+      </div>
+      <button id="btnHealth" class="ghost" title="Sprawdź obsadę (informacja)"><span id="healthIcon">ℹ️</span></button>
+
+      <button id="btnExportAll" class="primary">DRUKUJ (PDF) – wszystkie budowy</button>
+</div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel left">
+      <div class="panelHeader">
+        <div class="panelTitle">LUDZIE (pula)</div>
+        <div class="row">
+          <input id="workerSearch" class="search" placeholder="Szukaj..." />
+          <button id="btnAddWorker" class="primary smallBtn">+ Dodaj</button>
+        </div>
+      </div>
+      <div id="workersPool" class="pool" aria-label="Pula ludzi"></div>
+    </aside>
+
+    <section class="center">
+      <div class="toolbar">
+        <div class="field">
+          <label>BUDOWA</label>
+          <select id="buildingSelect"></select><button id="btnEditBuilding" class="ghost smallBtn">✎</button><button id="btnDeleteBuilding" class="ghost smallBtn">🗑</button>
+        </div>
+        <div class="spacer"></div>
+        <button id="btnTogglePeople" class="ghost">Ludzie ◀/▶</button>
+        <div class="zoom">
+          <button id="zoomOut" class="ghost">−</button>
+          <div id="zoomLabel" class="zoomLabel">100%</div>
+          <button id="zoomIn" class="ghost">+</button>
+        </div>
+<button id="btnAddTeam" class="ghost">+ Dodaj zespół</button>
+        <button id="btnAddBuilding" class="ghost">+ Dodaj budowę</button>
+      </div>
+
+      <div id="viewPlan" class="view">
+  <div id="teamsScroll" class="teamsScroll"><div id="teamsArea" class="teams"></div></div>
+</div>
+<div id="viewPeople" class="view" hidden>
+  <div class="viewCard">
+    <div class="viewTitle">Ludzie – przypisania</div>
+    <div id="peopleView" class="list"></div>
+  </div>
+</div>
+<div id="viewTasks" class="view" hidden>
+  <div class="viewCard">
+    <div class="viewTitle">Zadania – przypisane do zespołów</div>
+    <div id="tasksView" class="list"></div>
+  </div>
+</div>
+    </section>
+
+    <div id="hResizer" class="hResizer" title="Przeciągnij, aby zmienić wysokość panelu zadań"></div>
+
+    <aside class="panel bottom">
+      <div class="panelHeader">
+        <div class="panelTitle">ZADANIA (pula)</div>
+        <div class="row">
+          <input id="taskInput" class="search" placeholder="Wpisz zadanie i Enter..." />
+          <button id="btnAddTask" class="primary smallBtn">Dodaj</button>
+        </div>
+      </div>
+      <div id="tasksPool" class="pool tasks" aria-label="Pula zadań"></div>
+    </aside>
+  </main>
+
+  <div id="workerModal" class="modal" hidden>
+    <div class="modalCard">
+      <div class="modalTop"><div class="modalTitle" id="workerModalTitle">Pracownik</div><button id="wmX" class="iconBtn modalClose" title="Zamknij">✕</button></div>
+      <label>Imię i nazwisko</label>
+      <input id="wmName" class="search" placeholder="np. Jan Kowalski" />
+      <div class="row modalRow">
+        <button id="wmSave" class="primary">Zapisz</button>
+        <button id="wmCancel" class="ghost">Anuluj</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="taskModal" class="modal" hidden>
+    <div class="modalCard">
+      <div class="modalTop"><div class="modalTitle" id="taskModalTitle">Zadanie</div><button id="tmX" class="iconBtn modalClose" title="Zamknij">✕</button></div>
+      <label>Treść zadania</label>
+      <input id="tmText" class="search" placeholder="np. Skuwanie tynków – klatka A" />
+      <div class="row modalRow">
+        <button id="tmSave" class="primary">Zapisz</button>
+        <button id="tmCancel" class="ghost">Anuluj</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal: proste pole tekstowe (dodaj budowę / zespół) -->
+  <div id="textModal" class="modal" hidden>
+    <div class="modalCard">
+      <div class="modalTop">
+        <div class="modalTitle" id="textModalTitle">Wpisz</div>
+        <button id="textModalX" class="iconBtn modalClose" title="Zamknij">✕</button>
+      </div>
+      <label id="textModalLabel">Wartość</label>
+      <input id="textModalInput" class="search" />
+      <div class="row modalRow">
+        <button id="textModalOk" class="primary">OK</button>
+        <button id="textModalCancel" class="ghost">Anuluj</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Modal: status obsady -->
+  <div id="healthModal" class="modal" hidden>
+    <div class="modalCard">
+      <div class="modalTop">
+        <div class="modalTitle">Kontrola obsady</div>
+        <button id="healthX" class="iconBtn modalClose" title="Zamknij">✕</button>
+      </div>
+      <div id="healthBody" class="healthBody"></div>
+      <div class="row modalRow">
+        <button id="healthClose" class="primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="renderer.js"></script>
+</body>
+</html>

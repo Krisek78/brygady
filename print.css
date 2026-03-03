@@ -1,0 +1,20 @@
+@page { size: A4 landscape; margin: 7mm; }
+html, body{ margin:0; padding:0; }
+body{ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial; color:#111; }
+.page{ width: 280mm; }
+.header{ border: 2px solid #111; padding: 4.5mm; margin-bottom: 3mm; }
+.header .h1{ font-weight: 900; font-size: 16pt; letter-spacing:0.2px; }
+
+/* Two columns to use space better */
+.grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 2.8mm; }
+
+.card{ border: 1.4px solid #111; padding: 2.6mm 3.0mm; break-inside: avoid; }
+.teamTitle{ font-weight: 900; font-size: 11.5pt; }
+.members{ font-size: 9pt; margin-top: 0.8mm; }
+
+.tasks{ margin-top: 1.6mm; display:flex; flex-direction:column; gap: 1.1mm; }
+.taskRow{ display:flex; align-items:center; gap: 2.6mm; }
+.taskText{ flex: 1; font-size: 9pt; line-height: 1.1; }
+.statusDots{ width: 34mm; height: 6.0mm; border: 1px dotted #222; border-radius: 2mm; }
+
+.smallNote{ font-size: 7.8pt; color:#111; margin-top: 0.8mm; }
